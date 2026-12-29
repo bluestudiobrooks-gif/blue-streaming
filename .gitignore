@@ -1,0 +1,36 @@
+# Local: puede contener credenciales en los permisos guardados. NUNCA versionar.
+**/.claude/settings.local.json
+
+# Secretos
+.env*
+*.pem
+*.key
+*.keystore
+*.jks
+
+# Rust / Tauri
+target/
+blue-hub-desktop/src-tauri/gen/
+blue-hub-desktop/src-tauri/binaries/*
+!blue-hub-desktop/src-tauri/binaries/.gitkeep
+
+# Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Android
+.gradle/
+.native-build/
+local.properties
+blue-node-android/**/build/
+blue-node-android/app/src/main/jniLibs/
+blue-node-android/app/src/main/cpp/srt/
+*.apk
+*.aab
+
+# Sistema
+.DS_Store
+*.log
+*.pid

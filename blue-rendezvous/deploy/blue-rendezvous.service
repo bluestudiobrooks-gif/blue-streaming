@@ -1,0 +1,39 @@
+# systemd unit para el Rendezvous dentro del LXC.
+# Instalar en: /etc/systemd/system/blue-rendezvous.service
+#   systemctl daemon-reload && systemctl enable --now blue-rendezvous
+
+[Unit]
+Description=Blue Rendezvous (señalización soberana de Blue Streamer)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Binario compilado en release y copiado a /usr/local/bin.
+ExecStart=/usr/local/bin/blue-rendezvous
+Restart=always
+RestartSec=2
+
+# El secreto TURN DEBE coincidir con static-auth-secret de turnserver.conf.
+# Cárgalo desde un archivo de entorno con permisos 600, no lo pongas en claro aquí.
+EnvironmentFile=/etc/blue-rendezvous.env
+
+# ── Endurecimiento del proceso (no necesita privilegios ni disco) ────────────
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# Techo de RAM: si algo se desboca, el LXC sobrevive.
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

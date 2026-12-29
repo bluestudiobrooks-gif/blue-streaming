@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Blue Streamer — elefante azul geométrico">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#blue)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Silueta principal (line-art geométrico) -->
+    <path stroke-width="5" d="
+      M150 72
+      L216 64
+      C260 60 300 84 326 126
+      C336 150 334 168 330 182
+      L326 252 L298 252 L294 198
+      L208 210 L194 252 L166 252 L160 196
+      C132 196 110 188 100 168
+      C92 156 90 140 94 124
+      C70 150 54 210 64 250
+      L82 250
+      C84 214 100 178 116 166
+      C104 120 110 84 150 72 Z"/>
+    <!-- Oreja -->
+    <path stroke-width="5" d="M160 92 C210 76 268 92 262 150 C250 185 190 188 168 168 C150 150 150 110 160 92 Z"/>
+    <!-- Colmillo -->
+    <path stroke-width="4" d="M120 176 C110 190 100 200 96 210"/>
+    <!-- Facetas internas (low-poly) -->
+    <g stroke-width="2" opacity="0.55">
+      <path d="M150 72 L162 162"/>
+      <path d="M216 64 L208 210"/>
+      <path d="M288 100 L294 198"/>
+      <path d="M182 104 L230 150"/>
+    </g>
+    <!-- Ojo -->
+    <circle cx="132" cy="128" r="3.2" fill="url(#blue)" stroke="none"/>
+    <!-- Línea de suelo -->
+    <path stroke-width="3" opacity="0.4" d="M60 252 L340 252"/>
+  </g>
+</svg>

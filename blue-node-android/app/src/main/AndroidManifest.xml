@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AndroidManifest — El mapa de supervivencia de Blue Node.
+
+  Sin esta declaración de permisos y tipos de servicio, Android 14 mata el
+  proceso en cuanto la pantalla se apaga (Blackout) o el operador cambia de app.
+  Aquí pedimos exactamente lo que el motor toca: red multi-NIC, cámara y háptica,
+  y declaramos el NodeService como un foreground service de tipo camera+dataSync
+  para que el SO lo mantenga vivo en la trinchera.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ── Red: el uplink SRTLA y la atadura de sockets por NIC física ── -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+
+    <!-- ── Cámara: lente del Reportero y visor del escáner QR ── -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- ── Háptica: el director remoto degrada y el camarógrafo lo SIENTE ── -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- ── Servicio inmortal: mantener red + cámara vivas en segundo plano ── -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- ── La CPU sigue codificando con la pantalla en negro (Blackout) ── -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- ── La notificación persistente del servicio (Android 13+) ── -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- La cámara no es obligatoria: un nodo en modo relay puro no la usa. -->
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:label="Blue Node"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+
+        <!-- La Interfaz Táctica / OLED Saver: punto de entrada del soldado. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- El Reportero: HUD de broadcast sobre la lente, sostenido por un humano. -->
+        <activity
+            android:name=".CameraModeActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- El Lector de Llavero: caza el QR del Hub y devuelve el srt://. -->
+        <activity
+            android:name=".QrScannerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- El Motor Inmortal: encoder, bonding y sockets NIO. Tipo camera+dataSync
+             porque sostiene la lente (modo cámara) y la red multi-NIC a la vez. -->
+        <service
+            android:name=".NodeService"
+            android:exported="false"
+            android:foregroundServiceType="camera|dataSync" />
+
+    </application>
+
+</manifest>

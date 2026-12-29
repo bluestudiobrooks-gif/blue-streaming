@@ -1,0 +1,11 @@
+# CHECKSUMS.txt — SHA-256 de los artefactos publicados.
+# REGENERA este archivo cada vez que subas binarios nuevos:
+#
+#   cd /var/www/blue-portal/downloads
+#   sha256sum BlueStreamer-Hub-Setup.exe BlueStreamer-Hub.dmg blue-node.apk > CHECKSUMS.txt
+#
+# (Placeholder — todavía sin artefactos. Sustitúyelo tras el primer build firmado.)
+#
+# <sha256>  BlueStreamer-Hub-Setup.exe
+# <sha256>  BlueStreamer-Hub.dmg
+# <sha256>  blue-node.apk

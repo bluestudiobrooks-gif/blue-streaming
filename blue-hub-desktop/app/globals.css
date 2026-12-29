@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-900 text-slate-200 antialiased;
+  background-image: radial-gradient(
+      1200px 600px at 80% -10%,
+      rgba(59, 130, 246, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(900px 500px at -10% 110%, rgba(96, 165, 250, 0.08), transparent 60%);
+}
+
+/* El QR llega como SVG del backend; que escale al contenedor. */
+.qr-svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

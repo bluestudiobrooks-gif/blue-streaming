@@ -1,0 +1,34 @@
+[package]
+name = "blue-hub-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "Blue Hub — orquestador de ingesta híbrida SRT/RTMP"
+authors = ["Blue Studio"]
+license = "Apache-2.0"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+tauri-plugin-stronghold = "2"          # secretos en Keychain / Credential Locker
+tokio = { version = "1", features = ["process", "time", "fs", "sync", "net", "rt-multi-thread", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+axum = { version = "0.7", features = ["ws"] }   # control plane local (authHook + WS háptico)
+futures-util = "0.3"                              # split del WebSocket
+reqwest = { version = "0.12", default-features = false, features = ["json"] }  # poll a MediaMTX
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }   # QR → SVG (sin dep de imagen)
+getrandom = "0.2"                                 # llaves efímeras criptográficas
+sysinfo = { version = "0.32", default-features = false, features = ["system"] }  # Escudo del Sistema: CPU/RAM del host
+# ── Capa de túnel ICE (cliente del Rendezvous + hole punching) ──
+tokio-tungstenite = { version = "0.24", default-features = false, features = ["connect", "rustls-tls-native-roots"] }  # WS cliente al Rendezvous
+if-addrs = "0.13"                                 # enumerar NICs locales → candidatos host
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

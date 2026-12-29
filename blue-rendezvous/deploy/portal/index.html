@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Streamer — Bonding SRT soberano para directo en vivo</title>
+<meta name="description" content="Une 5G y Wi-Fi en un solo flujo SRT cifrado, sin abrir puertos ni configurar red. Descarga el Hub (Windows/macOS) y el Nodo (Android) y hostea tus propios eventos. Nodo público próximamente.">
+<link rel="icon" type="image/svg+xml" href="/assets/elephant.svg">
+<style>
+  :root{
+    --bg:#0b1320; --bg2:#0f1b30; --card:#111c33; --line:#1e2c49;
+    --ink:#e8eefc; --muted:#9fb0d0; --blue:#3b82f6; --blue2:#60a5fa; --accent:#22d3ee;
+    --radius:16px; --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:radial-gradient(1200px 600px at 70% -10%, #16284a 0%, var(--bg) 55%);
+    color:var(--ink); font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+  header{display:flex; align-items:center; justify-content:space-between; padding:18px 0}
+  .brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.2px}
+  .brand svg{width:40px; height:40px}
+  nav a{color:var(--muted); margin-left:22px; font-size:14px}
+  /* Hero */
+  .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding:48px 0 30px}
+  .hero h1{font-size:clamp(30px,4.6vw,52px); line-height:1.08; margin:0 0 14px}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--blue2),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p.lead{font-size:18px; color:var(--muted); margin:0 0 26px; max-width:46ch}
+  .hero-art{display:flex; justify-content:center}
+  .hero-art svg{width:min(100%,420px); height:auto; filter:drop-shadow(0 14px 40px rgba(37,99,235,.35))}
+  /* Downloads */
+  .downloads{display:flex; flex-wrap:wrap; gap:12px}
+  .btn{display:inline-flex; align-items:center; gap:10px; padding:13px 18px; border-radius:12px;
+       background:linear-gradient(180deg,#1b2c4d,#152442); border:1px solid var(--line);
+       color:var(--ink); font-weight:600; transition:transform .12s ease,border-color .12s ease}
+  .btn:hover{transform:translateY(-2px); border-color:var(--blue); text-decoration:none}
+  .btn.primary{background:linear-gradient(180deg,var(--blue2),var(--blue)); border-color:transparent; color:#06122b}
+  .btn small{display:block; font-weight:500; font-size:11px; opacity:.8}
+  .btn svg{width:22px;height:22px;flex:0 0 auto}
+  .checks{margin-top:12px; font-size:13px; color:var(--muted)}
+  /* Píldora de estado */
+  .pill{display:inline-flex; align-items:center; gap:8px; font-size:13px; color:#bcd0f5;
+        background:#13233f; border:1px solid var(--line); padding:6px 12px; border-radius:999px; margin-bottom:18px}
+  .pill .dot{width:8px; height:8px; border-radius:50%; background:var(--accent);
+             box-shadow:0 0 0 4px rgba(34,211,238,.15)}
+  /* Sections */
+  section{padding:46px 0}
+  h2{font-size:26px; margin:0 0 8px}
+  .sub{color:var(--muted); margin:0 0 26px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .card h3{margin:0 0 6px; font-size:17px}
+  .card p{margin:0; color:var(--muted); font-size:14.5px}
+  .step-n{display:inline-grid; place-items:center; width:30px; height:30px; border-radius:8px;
+          background:#16284a; color:var(--blue2); font-weight:700; margin-bottom:10px}
+  /* Demo limits */
+  .notice{background:linear-gradient(180deg,#1a1330,#141027); border:1px solid #3a2b66; border-radius:var(--radius); padding:24px}
+  .notice h2{color:#c4b5fd}
+  .notice ul{margin:10px 0 0; padding-left:20px; color:#d9d2f0}
+  .notice li{margin:7px 0}
+  /* Novedades / versiones */
+  .rel{border:1px solid var(--line); background:var(--card); border-radius:var(--radius); padding:18px 20px; margin-bottom:14px}
+  .rel h3{margin:0 0 4px; font-size:18px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .rel .ver{color:var(--blue2)}
+  .rel .tag{font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:#16284a; color:var(--blue2)}
+  .rel .date{font-size:12px; color:var(--muted); font-weight:500}
+  .rel ul{margin:8px 0 12px; padding-left:20px; color:var(--muted); font-size:14px}
+  .rel .dl{display:flex; flex-wrap:wrap; gap:8px}
+  .rel .dl a{font-size:13px; padding:7px 12px}
+  .rel-empty{color:var(--muted)}
+  /* Support CTA */
+  .cta{background:linear-gradient(120deg,#0e2547,#10204a); border:1px solid var(--line);
+       border-radius:22px; padding:36px; text-align:center}
+  .cta h2{font-size:28px}
+  .cta p{color:var(--muted); max-width:54ch; margin:6px auto 22px}
+  .cta .btn{margin:6px}
+  footer{border-top:1px solid var(--line); color:var(--muted); font-size:13px; padding:26px 0 50px; text-align:center}
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr; text-align:center}
+    .hero-art{order:-1}
+    .downloads{justify-content:center}
+    .grid3{grid-template-columns:1fr}
+    nav{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <!-- elefante azul geométrico (line-art) -->
+      <svg viewBox="0 0 400 320" aria-hidden="true">
+        <defs><linearGradient id="bn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+        <g fill="none" stroke="url(#bn)" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="9" d="M150 72 L216 64 C260 60 300 84 326 126 C336 150 334 168 330 182 L326 252 L298 252 L294 198 L208 210 L194 252 L166 252 L160 196 C132 196 110 188 100 168 C92 156 90 140 94 124 C70 150 54 210 64 250 L82 250 C84 214 100 178 116 166 C104 120 110 84 150 72 Z"/>
+          <path stroke-width="9" d="M160 92 C210 76 268 92 262 150 C250 185 190 188 168 168 C150 150 150 110 160 92 Z"/>
+          <circle cx="132" cy="128" r="5" fill="url(#bn)" stroke="none"/>
+        </g>
+      </svg>
+      <span>Blue&nbsp;Streamer</span>
+    </div>
+    <nav>
+      <a href="#descargas">Descargas</a>
+      <a href="#demo">Nodo público</a>
+      <a href="#novedades">Novedades</a>
+      <a href="#apoyo">Apoya el proyecto</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="pill"><span class="dot"></span> Nodo de demostración público — habilitación al público muy pronto</div>
+      <h1>Un solo directo.<br><span class="grad">Todas tus redes.</span></h1>
+      <p class="lead">Blue Streamer funde tu 5G y tu Wi-Fi en un único flujo <strong>SRT cifrado de punta a punta</strong>. Sin abrir puertos, sin configurar red, sin que tu audiencia vea un solo frame congelado. <strong>Descárgalo y hostea tus propios eventos hoy mismo.</strong></p>
+      <div class="downloads" id="descargas">
+        <a class="btn primary" href="/downloads/BlueStreamer-Hub-Setup.exe" download>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM3 12.5h7.5v7.1L3 18.5zM11.5 4.2 21 3v8.5h-9.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+          Hub para Windows <small>.exe · 64-bit</small>
+        </a>
+        <a class="btn" href="/downloads/BlueStreamer-Hub.dmg" download>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12.7c0-2 1.6-2.9 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7c-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2.1 2.5 2 1-.1 1.4-.6 2.5-.6s1.5.6 2.5.6 1.8-1 2.5-2c.4-.6.6-1 .9-1.7-2-.7-2.3-3.3-2.3-3.4zM14.6 5.6c.6-.7 1-1.6.9-2.6-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.5 1 .1 1.9-.5 2.5-1.2z"/></svg>
+          Hub para macOS <small>.dmg · Apple/Intel</small>
+        </a>
+        <a class="btn" href="/downloads/blue-node.apk" download>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 9h10v8a1 1 0 0 1-1 1h-1v3h-2v-3h-2v3H9v-3H8a1 1 0 0 1-1-1zM5 9.5A1.5 1.5 0 0 1 6.5 11v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 5 9.5zm14 0A1.5 1.5 0 0 1 20.5 11v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 19 9.5zM8.3 8C8.6 5.7 10.1 4 12 4s3.4 1.7 3.7 4zM9.7 6.1a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2zm4.6 0a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2z"/></svg>
+          Nodo para Android <small>.apk · arm64</small>
+        </a>
+      </div>
+      <p class="checks">Verifica tu descarga con <a href="/downloads/CHECKSUMS.txt">CHECKSUMS.txt</a> (SHA-256).</p>
+    </div>
+    <div class="hero-art">
+      <!-- Hero: elefante azul geométrico a gran escala -->
+      <svg viewBox="0 0 400 320" role="img" aria-label="Elefante azul geométrico">
+        <defs><linearGradient id="bh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+        <g fill="none" stroke="url(#bh)" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="5" d="M150 72 L216 64 C260 60 300 84 326 126 C336 150 334 168 330 182 L326 252 L298 252 L294 198 L208 210 L194 252 L166 252 L160 196 C132 196 110 188 100 168 C92 156 90 140 94 124 C70 150 54 210 64 250 L82 250 C84 214 100 178 116 166 C104 120 110 84 150 72 Z"/>
+          <path stroke-width="5" d="M160 92 C210 76 268 92 262 150 C250 185 190 188 168 168 C150 150 150 110 160 92 Z"/>
+          <path stroke-width="4" d="M120 176 C110 190 100 200 96 210"/>
+          <g stroke-width="2" opacity="0.55">
+            <path d="M150 72 L162 162"/><path d="M216 64 L208 210"/>
+            <path d="M288 100 L294 198"/><path d="M182 104 L230 150"/>
+          </g>
+          <circle cx="132" cy="128" r="3.2" fill="url(#bh)" stroke="none"/>
+          <path stroke-width="3" opacity="0.4" d="M60 252 L340 252"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- CÓMO FUNCIONA -->
+  <section>
+    <h2>Tres pasos. Cero configuración de red.</h2>
+    <p class="sub">El Hub corre en tu máquina; el Nodo en tu teléfono. Se encuentran solos.</p>
+    <div class="grid3">
+      <div class="card"><span class="step-n">1</span><h3>Abre el Hub</h3><p>Pulsa “Establecer Puente”. El Hub genera una sala y un QR con una llave de cifrado de un solo uso.</p></div>
+      <div class="card"><span class="step-n">2</span><h3>Escanea con el Nodo</h3><p>El teléfono lee el QR y perfora el túnel hacia tu Hub. Si el NAT del operador no deja, salta a un relevo TURN automáticamente.</p></div>
+      <div class="card"><span class="step-n">3</span><h3>Transmite</h3><p>El vídeo viaja cifrado, repartido entre 5G y Wi-Fi. La señal limpia aparece lista para OBS en tu equipo.</p></div>
+    </div>
+  </section>
+
+  <!-- DEMO: LIMITANTES -->
+  <section id="demo">
+    <div class="notice">
+      <h2>El nodo de demostración público llega muy pronto</h2>
+      <p style="color:#cfc6ec;margin:0">Estamos terminando de montar nuestro servidor de encuentro definitivo. Mientras tanto, <strong>el sistema ya está completo y es tuyo</strong>: descárgalo y <strong>hostea tus propios eventos</strong> hoy mismo, en tu propia máquina, sin depender de nadie.</p>
+      <ul>
+        <li><strong>Descarga y autohospédate.</strong> El Hub trae todo lo necesario para levantar tu propio puente privado entre tu teléfono y tu equipo. Sin cuentas, sin nube ajena.</li>
+        <li><strong>Demo pública en camino.</strong> Cuando encendamos nuestro nodo público podrás probar el puente con un solo clic, sin instalar nada del lado servidor. <em>Disponible en la próxima versión.</em></li>
+        <li><strong>Tú, como usuario, no configuras red.</strong> El Hub y el Nodo se encuentran solos y siempre salen <em>hacia afuera</em>: nunca abres un puerto en tu router.</li>
+        <li><strong>Tu vídeo es tuyo.</strong> El flujo va cifrado extremo a extremo (SRT-AES); el servidor de encuentro solo presenta los extremos y jamás ve un frame en claro.</li>
+        <li><strong>Privacidad.</strong> No hay cuentas ni telemetría: las salas viven en memoria y mueren al cerrar la sesión.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NOVEDADES / VERSIONES -->
+  <section id="novedades">
+    <h2>Novedades y versiones</h2>
+    <p class="sub">Cada actualización publicada aparece aquí, con sus descargas y su huella SHA-256. <a href="/downloads/releases.json">releases.json</a></p>
+    <div id="rel-list"><p class="rel-empty">Cargando versiones…</p></div>
+  </section>
+
+  <!-- APOYO / DONACIÓN -->
+  <section id="apoyo">
+    <div class="cta">
+      <h2>¿Te resolvió la vida?</h2>
+      <p>Blue Streamer es un proyecto independiente. Si el puente te ahorró un cable, un módem de bonding caro o un directo arruinado, deja una estrella, cuenta tu experiencia o contribuye con código.</p>
+      <a class="btn primary" href="https://github.com/bluestudiobrooks-gif/blue-streaming" rel="noopener" target="_blank">Ver el proyecto en GitHub</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Blue Streamer · Bonding SRT soberano · Hecho con cariño para quien transmite en movimiento.<br>
+    Sistema soberano para autohospedaje · Nodo público próximamente · El vídeo viaja cifrado de punta a punta.</p>
+  </footer>
+
+</div>
+
+<script>
+// Rinde la lista de versiones desde /downloads/releases.json (auto-generado por
+// publish-release.sh). Sin frameworks: DOM puro y a prueba de fallos.
+(function () {
+  var box = document.getElementById('rel-list');
+  if (!box) return;
+  fetch('/downloads/releases.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function (data) {
+      var rels = (data && data.releases) || [];
+      if (!rels.length) {
+        box.innerHTML = '<p class="rel-empty">Aún no hay versiones publicadas — builds firmados en preparación. Vuelve pronto.</p>';
+        return;
+      }
+      box.textContent = '';
+      rels.forEach(function (rel, i) {
+        var card = document.createElement('div'); card.className = 'rel';
+        var h = document.createElement('h3');
+        var v = document.createElement('span'); v.className = 'ver'; v.textContent = rel.version || '—'; h.appendChild(v);
+        if (i === 0) { var t = document.createElement('span'); t.className = 'tag'; t.textContent = 'ÚLTIMA'; h.appendChild(t); }
+        if (rel.date) { var d = document.createElement('span'); d.className = 'date'; d.textContent = rel.date; h.appendChild(d); }
+        card.appendChild(h);
+        if (rel.notes && rel.notes.length) {
+          var ul = document.createElement('ul');
+          (Array.isArray(rel.notes) ? rel.notes : [rel.notes]).forEach(function (n) {
+            var li = document.createElement('li'); li.textContent = n; ul.appendChild(li);
+          });
+          card.appendChild(ul);
+        }
+        if (rel.files && rel.files.length) {
+          var dl = document.createElement('div'); dl.className = 'dl';
+          rel.files.forEach(function (f) {
+            var a = document.createElement('a'); a.className = 'btn';
+            a.href = '/downloads/' + (rel.version ? rel.version + '/' : '') + f.name;
+            a.setAttribute('download', '');
+            a.textContent = f.name + (f.size ? '  (' + f.size + ')' : '');
+            if (f.sha256) a.title = 'SHA-256: ' + f.sha256;
+            dl.appendChild(a);
+          });
+          card.appendChild(dl);
+        }
+        box.appendChild(card);
+      });
+    })
+    .catch(function () {
+      box.innerHTML = '<p class="rel-empty">No se pudo cargar la lista de versiones ahora mismo.</p>';
+    });
+})();
+</script>
+</body>
+</html>

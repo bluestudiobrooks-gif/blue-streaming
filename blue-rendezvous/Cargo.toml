@@ -1,0 +1,33 @@
+[package]
+name = "blue-rendezvous"
+version = "0.1.0"
+edition = "2021"
+description = "Señalización soberana de Blue Streamer: presenta a Master y Nodo sin abrir puertos locales y se aparta."
+license = "Apache-2.0"
+
+# Binario único, sin estado en disco: toda la sala vive en memoria y muere con
+# la sesión. Pensado para correr en un LXC de 128 MB de RAM.
+[[bin]]
+name = "blue-rendezvous"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros", "net", "signal", "time", "sync"] }
+axum = { version = "0.7", features = ["ws"] }
+futures = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Credenciales TURN efímeras (REST API de coturn): HMAC-SHA1(secret, "exp:room").
+hmac = "0.12"
+sha1 = "0.10"
+base64 = "0.22"
+rand = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+opt-level = "z"     # Optimiza por TAMAÑO: binario diminuto para el LXC.
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

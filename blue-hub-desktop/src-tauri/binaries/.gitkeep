@@ -1,0 +1,2 @@
+# Los binarios sidecar (mediamtx, cloudflared) se descargan/firman en CI.
+# No se versionan; ver scripts/fetch-sidecars.sh.

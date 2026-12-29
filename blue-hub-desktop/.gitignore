@@ -1,0 +1,19 @@
+# Rust / Tauri
+/src-tauri/target
+/src-tauri/gen
+
+# Frontend
+node_modules
+/out
+/.next
+/dist
+
+# Binarios sidecar (se obtienen en CI vía script, no se versionan)
+/src-tauri/binaries/*
+!/src-tauri/binaries/.gitkeep
+
+# Runtime / secretos / logs (NUNCA versionar)
+*.log
+*.pid
+.env*
+.DS_Store
